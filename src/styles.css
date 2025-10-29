@@ -1,0 +1,264 @@
+/* Patched styles.css - fixes layout so the map displays and UI doesn't overlap */
+
+/* Ensure root & page fill viewport */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Main page layout */
+.page {
+  display: flex;
+  min-height: 100vh;   /* ensures left sidebar + map area span full viewport */
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* Sidebar styling (keeps it separate from map) */
+.sidebar {
+  width: 320px;
+  padding: 12px;
+  border-right: 1px solid #ddd;
+  background: #f7f7f7;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1100;
+  overflow: auto;
+}
+
+/* top area inside sidebar */
+.topbox {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.topbox .brand { font-weight: 700; margin-bottom: 6px; }
+.topbox .actions { margin-bottom: 6px; }
+.topbox .actions a { color: #2b6cb0; text-decoration: none; font-size: 13px; }
+.topbox .actions a:hover { text-decoration: underline; }
+.topbox .count { font-size: 12px; color: #555; }
+
+/* Make list items clearer */
+.sidebar ul { list-style: disc; padding-left: 22px; }
+.sidebar ul li { padding: 10px 6px; color: #222; }
+.sidebar ul li:hover { background: #fff; cursor: pointer; }
+
+/* Map area fills remaining width and full height */
+.mapwrap {
+  flex: 1;
+  min-height: 100vh;   /* IMPORTANT — gives MapContainer a height to inherit */
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Make sure Leaflet's container fills its parent */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Routing machine / itinerary styling (reduce width, ensure it is visible but not covering sidebar) */
+.leaflet-routing-container,
+.leaflet-routing-alt {
+  z-index: 1200 !important;
+  right: 18px !important;    /* push inside map area */
+  top: 18px !important;
+  width: 320px !important;    /* control itinerary width */
+  max-height: 85vh;
+  overflow: auto;
+  background: rgba(255,255,255,0.98);
+  padding: 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* reduce the font-size inside the itinerary so it doesn't run off-screen */
+.leaflet-routing-instruction { font-size: 13px; line-height: 1.2; }
+
+/* Make sure map controls appear above map tiles */
+.leaflet-control-container { z-index: 1300; }
+
+/* Small screen responsiveness: collapse sidebar under map on small widths */
+@media (max-width: 800px) {
+  .page { flex-direction: column; }
+  .sidebar { width: 100%; order: 2; }
+  .mapwrap { order: 1; min-height: 60vh; }
+  .leaflet-routing-container { width: 90% !important; right: 5% !important; top: auto !important; bottom: 18px !important; }
+}
+
+/* --- Auth form styles & nicer buttons --- */
+
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #f6f8fb 0%, #ffffff 100%);
+}
+
+.auth-card {
+  width: 420px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(15,23,42,0.08);
+  padding: 28px;
+  box-sizing: border-box;
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
+.auth-title {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.auth-sub {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: #525252;
+}
+
+.auth-error {
+  background: #fff5f5;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.auth-form label {
+  display: block;
+  font-size: 13px;
+  color: #334155;
+  margin: 8px 0 6px 0;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.auth-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.08);
+}
+
+.auth-form .btn { margin-top: 14px; width: 100%; }
+
+.auth-foot {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #475569;
+  text-align: center;
+}
+
+.auth-foot a { color: #2563eb; text-decoration: none; font-weight: 600; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #f3f4f6;
+  color: #0f172a;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .06s ease, box-shadow .08s ease, background .08s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: white;
+  border: none;
+  box-shadow: 0 6px 18px rgba(59,130,246,0.18);
+}
+
+.btn-primary:active { transform: translateY(0); box-shadow: 0 4px 12px rgba(59,130,246,0.14); }
+
+.btn-secondary {
+  background: white;
+  color: #0f172a;
+  border: 1px solid #e6e9ef;
+}
+
+/* Small screen adjustments */
+@media (max-width: 600px) {
+  .auth-card { padding: 18px; }
+  .auth-title { font-size: 20px; }
+}
+
+/* Sidebar buttons */
+.sidebar .actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sidebar .actions .btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.sidebar .actions .btn-primary {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: #fff;
+  border: none;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.sidebar .actions .btn-primary:hover {
+  background: linear-gradient(90deg, #1d4ed8, #6d28d9);
+  transform: translateY(-1px);
+}
+
+.sidebar .actions .btn-secondary {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.sidebar .actions .btn-secondary:hover {
+  background: #f9fafb;
+  transform: translateY(-1px);
+}
+
+/* small helper for the topbox actions row */
+.topbox .actions-row { display: flex; align-items: center; }
+
+.topbox .actions-row .btn {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.topbox .actions-row .btn-secondary {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
